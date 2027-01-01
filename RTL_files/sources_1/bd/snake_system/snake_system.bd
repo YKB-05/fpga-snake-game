@@ -1,0 +1,533 @@
+{
+  "design": {
+    "design_info": {
+      "boundary_crc": "0x11D934E8CAB933D",
+      "device": "xc7a100tcsg324-1",
+      "gen_directory": "../../../../uBee_Snake.gen/sources_1/bd/snake_system",
+      "name": "snake_system",
+      "rev_ctrl_bd_flag": "RevCtrlBdOff",
+      "synth_flow_mode": "None",
+      "tool_version": "2025.2",
+      "validated": "true"
+    },
+    "design_tree": {
+      "uBee": "",
+      "display": "",
+      "ack": "",
+      "video": "",
+      "audio": "",
+      "sound": "",
+      "clk_wiz_0": "",
+      "proc_sys_reset_0": "",
+      "buttons": ""
+    },
+    "ports": {
+      "word_out": {
+        "direction": "O",
+        "left": "27",
+        "right": "0"
+      },
+      "strobe": {
+        "direction": "O"
+      },
+      "buttons": {
+        "direction": "I",
+        "left": "5",
+        "right": "0"
+      },
+      "audio_out": {
+        "direction": "O"
+      },
+      "sound_code": {
+        "direction": "O",
+        "left": "1",
+        "right": "0"
+      },
+      "clk_100MHz": {
+        "type": "clk",
+        "direction": "I",
+        "parameters": {
+          "CLK_DOMAIN": {
+            "value": "snake_system_clk_100MHz",
+            "value_src": "default"
+          },
+          "FREQ_HZ": {
+            "value": "100000000"
+          },
+          "FREQ_TOLERANCE_HZ": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "INSERT_VIP": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "PHASE": {
+            "value": "0.0",
+            "value_src": "default"
+          }
+        }
+      },
+      "reset_i": {
+        "type": "rst",
+        "direction": "I",
+        "parameters": {
+          "INSERT_VIP": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "POLARITY": {
+            "value": "ACTIVE_HIGH"
+          }
+        }
+      },
+      "keys": {
+        "direction": "O",
+        "left": "2",
+        "right": "0"
+      }
+    },
+    "components": {
+      "uBee": {
+        "vlnv": "uBee.org:user:uBee_soc:1.0",
+        "ip_revision": "1",
+        "xci_name": "snake_system_uBee_0",
+        "xci_path": "ip\\snake_system_uBee_0\\snake_system_uBee_0.xci",
+        "inst_hier_path": "uBee",
+        "has_run_ip_tcl": "true",
+        "parameters": {
+          "AXI_ENABLE": {
+            "value": "1"
+          },
+          "DEBUG_ENABLE": {
+            "value": "\"0\""
+          },
+          "DMEM_INIT_FILE": {
+            "value": "Compiled_Assembly_Files/dmem.hex"
+          },
+          "GPIO_WIDTH": {
+            "value": "32"
+          },
+          "IMEM_INIT_FILE": {
+            "value": "Compiled_Assembly_Files/imem.hex"
+          },
+          "MONITOR_ENABLE": {
+            "value": "1"
+          },
+          "TRACE_ENABLE": {
+            "value": "\"0\""
+          },
+          "UART_ENABLE": {
+            "value": "1"
+          }
+        },
+        "interface_ports": {
+          "M_AXI": {
+            "bd_attributes": {
+              "TYPE": {
+                "value": "END_POINT",
+                "value_src": "auto"
+              }
+            },
+            "vlnv": "xilinx.com:interface:aximm_rtl:1.0",
+            "mode": "Master",
+            "address_space_ref": "Reg",
+            "base_address": {
+              "minimum": "0x00000000",
+              "maximum": "0xFFFFFFFF",
+              "width": "32"
+            }
+          }
+        },
+        "addressing": {
+          "address_spaces": {
+            "Reg": {
+              "range": "4G",
+              "width": "32"
+            }
+          }
+        }
+      },
+      "display": {
+        "vlnv": "xilinx.com:module_ref:display_interface:1.0",
+        "ip_revision": "1",
+        "xci_name": "snake_system_display_0",
+        "xci_path": "ip\\snake_system_display_0\\snake_system_display_0.xci",
+        "inst_hier_path": "display",
+        "has_run_ip_tcl": "true",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "display_interface",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "clk": {
+            "type": "clk",
+            "direction": "I",
+            "parameters": {
+              "ASSOCIATED_RESET": {
+                "value": "resetn",
+                "value_src": "constant"
+              },
+              "FREQ_HZ": {
+                "value": "20000000",
+                "value_src": "ip_prop"
+              },
+              "PHASE": {
+                "value": "0.0",
+                "value_src": "ip_prop"
+              },
+              "CLK_DOMAIN": {
+                "value": "/clk_wiz_0_clk_out1",
+                "value_src": "ip_prop"
+              }
+            }
+          },
+          "resetn": {
+            "type": "rst",
+            "direction": "I",
+            "parameters": {
+              "POLARITY": {
+                "value": "ACTIVE_LOW",
+                "value_src": "constant"
+              }
+            }
+          },
+          "command": {
+            "direction": "I",
+            "left": "28",
+            "right": "0"
+          },
+          "word_out": {
+            "direction": "O",
+            "left": "27",
+            "right": "0"
+          },
+          "strobe": {
+            "direction": "O"
+          }
+        }
+      },
+      "ack": {
+        "vlnv": "xilinx.com:ip:xlslice:1.0",
+        "ip_revision": "5",
+        "xci_name": "snake_system_ack_0",
+        "xci_path": "ip\\snake_system_ack_0\\snake_system_ack_0.xci",
+        "inst_hier_path": "ack",
+        "has_run_ip_tcl": "true",
+        "parameters": {
+          "DIN_FROM": {
+            "value": "29"
+          },
+          "DIN_TO": {
+            "value": "29"
+          },
+          "DIN_WIDTH": {
+            "value": "32"
+          },
+          "DOUT_WIDTH": {
+            "value": "1"
+          }
+        }
+      },
+      "video": {
+        "vlnv": "xilinx.com:ip:xlslice:1.0",
+        "ip_revision": "5",
+        "xci_name": "snake_system_video_0",
+        "xci_path": "ip\\snake_system_video_0\\snake_system_video_0.xci",
+        "inst_hier_path": "video",
+        "has_run_ip_tcl": "true",
+        "parameters": {
+          "DIN_FROM": {
+            "value": "28"
+          },
+          "DIN_TO": {
+            "value": "0"
+          },
+          "DIN_WIDTH": {
+            "value": "32"
+          },
+          "DOUT_WIDTH": {
+            "value": "29"
+          }
+        }
+      },
+      "audio": {
+        "vlnv": "xilinx.com:module_ref:audio_controller:1.0",
+        "ip_revision": "1",
+        "xci_name": "snake_system_audio_0",
+        "xci_path": "ip\\snake_system_audio_0\\snake_system_audio_0.xci",
+        "inst_hier_path": "audio",
+        "has_run_ip_tcl": "true",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "audio_controller",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "clk": {
+            "type": "clk",
+            "direction": "I",
+            "parameters": {
+              "ASSOCIATED_RESET": {
+                "value": "resetn",
+                "value_src": "constant"
+              },
+              "FREQ_HZ": {
+                "value": "20000000",
+                "value_src": "ip_prop"
+              },
+              "PHASE": {
+                "value": "0.0",
+                "value_src": "ip_prop"
+              },
+              "CLK_DOMAIN": {
+                "value": "/clk_wiz_0_clk_out1",
+                "value_src": "ip_prop"
+              }
+            }
+          },
+          "resetn": {
+            "type": "rst",
+            "direction": "I",
+            "parameters": {
+              "POLARITY": {
+                "value": "ACTIVE_LOW",
+                "value_src": "constant"
+              }
+            }
+          },
+          "event_code": {
+            "direction": "I",
+            "left": "1",
+            "right": "0"
+          },
+          "audio_out": {
+            "direction": "O"
+          }
+        }
+      },
+      "sound": {
+        "vlnv": "xilinx.com:ip:xlslice:1.0",
+        "ip_revision": "5",
+        "xci_name": "snake_system_sound_0",
+        "xci_path": "ip\\snake_system_sound_0\\snake_system_sound_0.xci",
+        "inst_hier_path": "sound",
+        "has_run_ip_tcl": "true",
+        "parameters": {
+          "DIN_FROM": {
+            "value": "31"
+          },
+          "DIN_TO": {
+            "value": "30"
+          },
+          "DIN_WIDTH": {
+            "value": "32"
+          },
+          "DOUT_WIDTH": {
+            "value": "2"
+          }
+        }
+      },
+      "clk_wiz_0": {
+        "vlnv": "xilinx.com:ip:clk_wiz:6.0",
+        "ip_revision": "17",
+        "xci_name": "snake_system_clk_wiz_0_0",
+        "xci_path": "ip\\snake_system_clk_wiz_0_0_1\\snake_system_clk_wiz_0_0.xci",
+        "inst_hier_path": "clk_wiz_0",
+        "has_run_ip_tcl": "true",
+        "parameters": {
+          "CLKOUT1_REQUESTED_OUT_FREQ": {
+            "value": "20"
+          },
+          "PRIM_IN_FREQ": {
+            "value": "100"
+          },
+          "USE_RESET": {
+            "value": "false"
+          }
+        }
+      },
+      "proc_sys_reset_0": {
+        "vlnv": "xilinx.com:ip:proc_sys_reset:5.0",
+        "ip_revision": "17",
+        "xci_name": "snake_system_proc_sys_reset_0_0",
+        "xci_path": "ip\\snake_system_proc_sys_reset_0_0_1\\snake_system_proc_sys_reset_0_0.xci",
+        "inst_hier_path": "proc_sys_reset_0",
+        "has_run_ip_tcl": "true"
+      },
+      "buttons": {
+        "vlnv": "xilinx.com:module_ref:snake_buttons:1.0",
+        "ip_revision": "1",
+        "xci_name": "snake_system_buttons_2",
+        "xci_path": "ip\\snake_system_buttons_2\\snake_system_buttons_2.xci",
+        "inst_hier_path": "buttons",
+        "has_run_ip_tcl": "true",
+        "parameters": {
+          "FILTER_CYCLES": {
+            "value": "16"
+          }
+        },
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "snake_buttons",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "clk": {
+            "type": "clk",
+            "direction": "I",
+            "parameters": {
+              "ASSOCIATED_RESET": {
+                "value": "resetn",
+                "value_src": "constant"
+              },
+              "FREQ_HZ": {
+                "value": "20000000",
+                "value_src": "ip_prop"
+              },
+              "PHASE": {
+                "value": "0.0",
+                "value_src": "ip_prop"
+              },
+              "CLK_DOMAIN": {
+                "value": "/clk_wiz_0_clk_out1",
+                "value_src": "ip_prop"
+              }
+            }
+          },
+          "resetn": {
+            "type": "rst",
+            "direction": "I",
+            "parameters": {
+              "POLARITY": {
+                "value": "ACTIVE_LOW",
+                "value_src": "constant"
+              }
+            }
+          },
+          "ack": {
+            "direction": "I"
+          },
+          "buttons": {
+            "direction": "I",
+            "left": "5",
+            "right": "0"
+          },
+          "keys": {
+            "direction": "O",
+            "left": "2",
+            "right": "0"
+          },
+          "gpio": {
+            "direction": "O",
+            "left": "31",
+            "right": "0"
+          }
+        }
+      }
+    },
+    "nets": {
+      "ack_Dout": {
+        "ports": [
+          "ack/Dout",
+          "buttons/ack"
+        ]
+      },
+      "audio_audio_out": {
+        "ports": [
+          "audio/audio_out",
+          "audio_out"
+        ]
+      },
+      "buttons_1": {
+        "ports": [
+          "buttons",
+          "buttons/buttons"
+        ]
+      },
+      "buttons_keys": {
+        "ports": [
+          "buttons/keys",
+          "keys"
+        ]
+      },
+      "clk_100MHz_1": {
+        "ports": [
+          "clk_100MHz",
+          "clk_wiz_0/clk_in1"
+        ]
+      },
+      "clk_wiz_0_clk_out1": {
+        "ports": [
+          "clk_wiz_0/clk_out1",
+          "proc_sys_reset_0/slowest_sync_clk",
+          "uBee/clk_i",
+          "display/clk",
+          "audio/clk",
+          "buttons/clk"
+        ]
+      },
+      "clk_wiz_0_locked": {
+        "ports": [
+          "clk_wiz_0/locked",
+          "proc_sys_reset_0/dcm_locked"
+        ]
+      },
+      "display_strobe": {
+        "ports": [
+          "display/strobe",
+          "strobe"
+        ]
+      },
+      "display_word_out": {
+        "ports": [
+          "display/word_out",
+          "word_out"
+        ]
+      },
+      "keyboard_gpio": {
+        "ports": [
+          "buttons/gpio",
+          "uBee/gpio_in_i"
+        ]
+      },
+      "proc_sys_reset_0_peripheral_aresetn": {
+        "ports": [
+          "proc_sys_reset_0/peripheral_aresetn",
+          "uBee/rst_ni",
+          "display/resetn",
+          "audio/resetn",
+          "buttons/resetn"
+        ]
+      },
+      "reset_i_1": {
+        "ports": [
+          "reset_i",
+          "proc_sys_reset_0/ext_reset_in"
+        ]
+      },
+      "sound_Dout": {
+        "ports": [
+          "sound/Dout",
+          "sound_code",
+          "audio/event_code"
+        ]
+      },
+      "uBee_gpio_out_o": {
+        "ports": [
+          "uBee/gpio_out_o",
+          "ack/Din",
+          "video/Din",
+          "sound/Din"
+        ]
+      },
+      "video_Dout": {
+        "ports": [
+          "video/Dout",
+          "display/command"
+        ]
+      }
+    }
+  }
+}

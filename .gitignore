@@ -1,0 +1,15 @@
+.Xil/
+generated/
+build/
+*.cache/
+*.gen/
+*.runs/
+*.sim/
+*.hw/
+*.ip_user_files/
+*.jou
+*.log
+*.wdb
+*.dcp
+*.bit
+IP/uBee_soc/
